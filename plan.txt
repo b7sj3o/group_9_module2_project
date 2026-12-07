@@ -1,0 +1,9 @@
+0. ТЗ → план              що будуємо, які маршрути, яка таблиця +
+1. Каркас репо            git, структура тек, .gitignore, .env
+2. Бекенд «голий»         http.server, роутер, GET / → HTML. Локально, без Docker
+3. Головна фіча           POST /upload: валідація, унікальне ім'я, файл у images/, лог
+4. Docker + Nginx         Dockerfile, compose (backend + nginx), volumes   ← ЗДАЧА ч.1
+5. База даних             postgres у compose, init.sql, psycopg, INSERT при upload
+6. Список і видалення     /images-list з пагінацією, /delete/<id>, файл + рядок
+7. Фронтенд               HTML-шаблон з макету, підключити до своїх маршрутів
+8. Бекапи, README, здача  backup.sh / restore.sh, README, чекліст ТЗ   ← ЗДАЧА 2.0
