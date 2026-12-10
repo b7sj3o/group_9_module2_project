@@ -1,0 +1,25 @@
+services:
+  backend:
+    expose:
+      - 8000
+    build: .
+    environment:
+      IMAGES_DIR: /images  # див. volumes нижче
+      LOGS_DIR: /logs
+      TZ: Europe/Kyiv  # інакше час у лозі UTC, на 2 години менше
+    volumes:
+      - ./images:/images
+      - ./logs:/logs
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:1.29-alpine
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./images:/images:ro
+      - ./frontend:/frontend:ro
+    depends_on:
+      - backend
+    restart: unless-stopped
