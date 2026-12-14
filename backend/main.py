@@ -6,9 +6,12 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import config
 import handlers
 
+import db
+
 ROUTES = {
     ("GET", "/api/health"): handlers.health,
     ("POST", "/api/upload"): handlers.upload,
+    ("GET", "/api/images"): handlers.list_images,
 }
 
 
@@ -59,6 +62,7 @@ def setup_logging():
 def main():
     setup_logging()
     config.IMAGES_DIR.mkdir(exist_ok=True, parents=True)
+    db.wait_for_db()
     server = ThreadingHTTPServer((config.HOST, config.PORT), Handler)
     logging.info(f"Сервер запущено на {config.HOST}:{config.PORT}")
 

@@ -16,7 +16,7 @@ def validate(filename: str, data: bytes) -> str | None:
         return f"Непідтримуваний формат файлу ({filename}). Можна: {', '.join((f".{ext}" for ext in config.ALLOWED_EXTENSIONS))}"
     
     if len(data) > config.MAX_FILE_SIZE:
-        return f"Файл {filename} завеликий ({len(data) / 1024 / 1024:.1f} МБ), максимум {config.MAX_FILE_SIZE} МБ"
+        return f"Файл {filename} завеликий ({len(data) / 1024 / 1024:.1f} МБ), максимум {config.MAX_FILE_SIZE / 1024 / 1024:.1f} МБ"
     
     try:
         Image.open(BytesIO(data)).verify()
