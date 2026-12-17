@@ -226,3 +226,5 @@ __marimo__/
 
 images/
 logs/
+
+backups/*.sql

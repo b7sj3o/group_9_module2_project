@@ -1,5 +1,7 @@
+import re
 import json
 import logging
+from typing import Callable
 from urllib.parse import urlparse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
@@ -12,8 +14,22 @@ ROUTES = {
     ("GET", "/api/health"): handlers.health,
     ("POST", "/api/upload"): handlers.upload,
     ("GET", "/api/images"): handlers.list_images,
+    ("DELETE", r"/api/images/(\d+)"): handlers.delete_image,
 }
 
+
+def find_route(method: str, path: str) -> tuple[Callable|None, list[str|None]]:
+    for (route_method, pattern), handler in ROUTES.items():
+        if route_method != method:
+            continue
+    
+        match = re.fullmatch(pattern, path)
+        
+        if match:
+            return handler, list(match.groups())
+        
+    return None, []
+            
 
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
@@ -22,13 +38,18 @@ class Handler(BaseHTTPRequestHandler):
         
     def do_POST(self):
         self.dispatch("POST")
-            
+        
+        
+    def do_DELETE(self):
+        self.dispatch("DELETE")
+        
             
     def dispatch(self, method: str):
         path = urlparse(self.path).path
-        if func := ROUTES.get((method, path)):
+        func, args = find_route(method, path)
+        if func:
             try:
-                func(self)
+                func(self, *args)
             except Exception:
                 logging.exception(f"Помилка в {method} {path}")
                 self.send_json({

@@ -22,4 +22,4 @@ DB = {
     "user": os.getenv("POSTGRES_USER", "postgres"),
     "password": os.getenv("POSTGRES_PASSWORD", ""),
 }
-PER_PAGE=3
+PER_PAGE=10

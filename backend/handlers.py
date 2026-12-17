@@ -75,6 +75,24 @@ def list_images(request: BaseHTTPRequestHandler):
     })
 
 
+def delete_image(request: BaseHTTPRequestHandler, image_id: str):
+    image_id = int(image_id)
+    filename = db.delete_image(image_id)
+    
+    if filename is None:
+        request.send_json({
+            "error": f"Зображення #{image_id} не знайдено",
+        }, 404)
+        return
+    
+    (config.IMAGES_DIR / filename).unlink(missing_ok=True)
+    logging.info(f"Зображення '{filename}' видалено")
+    request.send_json({
+        "deleted": image_id
+    })
+    
+
+
 def _image_json(row: dict) -> dict:
     """Рядок БД -> поля, які чекає list.js."""
     return {

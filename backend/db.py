@@ -42,3 +42,12 @@ def fetch_page(page: int) -> tuple[list[dict], int]:
         ).fetchall()
         total = conn.execute("SELECT count(*) AS n FROM images").fetchone()["n"]
     return rows, total
+
+
+def delete_image(image_id: int) -> str | None:
+    with connect() as conn:
+        row = conn.execute(
+            "DELETE FROM images WHERE id = %s RETURNING filename",
+            (image_id, )
+        ).fetchone()
+        return row["filename"] if row else None
